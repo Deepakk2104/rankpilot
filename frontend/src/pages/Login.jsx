@@ -10,6 +10,14 @@ export default function Login() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const DEMO_EMAIL = "test@user.com";
+  const DEMO_PASSWORD = "test1234"; // same as README
+
+  function handleTryDemo() {
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
@@ -39,6 +47,9 @@ export default function Login() {
         </label>
         <button type="submit" disabled={loading}>
           {loading ? "Logging in..." : "Log in"}
+        </button>
+        <button type="button" onClick={handleTryDemo} className="text-sm underline">
+          Try Demo
         </button>
         <p className="auth-switch">
           No account? <Link to="/register">Sign up</Link>

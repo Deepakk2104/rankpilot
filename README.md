@@ -33,6 +33,9 @@ rankpilot/
 cd backend
 cp .env.example .env
 # edit .env: set DATABASE_URL to a Postgres instance, and JWT_SECRET
+# Demo account credentials (same as login page):
+#   DEMO_EMAIL="test@user.com"
+#   DEMO_PASSWORD="test1234"
 npm install
 npx prisma migrate dev --name init
 npm run dev
