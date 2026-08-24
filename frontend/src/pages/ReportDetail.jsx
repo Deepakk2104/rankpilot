@@ -17,7 +17,8 @@ export default function ReportDetail() {
   if (error) return <p className="error">{error}</p>;
   if (!report) return <p>Loading...</p>;
 
-  const analysis = report.data;
+  const analysis = report.data || {};
+  const checks = Array.isArray(analysis.checks) ? analysis.checks : [];
 
   return (
     <div className="report-detail">
@@ -39,15 +40,19 @@ export default function ReportDetail() {
 
       <div className="checks-list">
         <h3>Checks</h3>
-        {analysis.checks.map((c) => (
-          <div key={c.id} className={`check-row ${c.pass ? "pass" : "fail"}`}>
-            <span className="check-icon">{c.pass ? "✓" : "✗"}</span>
-            <div>
-              <strong>{c.label}</strong>
-              <p>{c.detail}</p>
+        {checks.length === 0 ? (
+          <p className="empty-state">No check data stored for this report.</p>
+        ) : (
+          checks.map((c) => (
+            <div key={c.id} className={`check-row ${c.pass ? "pass" : "fail"}`}>
+              <span className="check-icon">{c.pass ? "✓" : "✗"}</span>
+              <div>
+                <strong>{c.label}</strong>
+                <p>{c.detail}</p>
+              </div>
             </div>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </div>
   );

@@ -7,7 +7,8 @@
     "start": "node src/index.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "seed": "node seed.cjs"
+    "seed": "node seed.cjs",
+    "db:clear": "node prisma/clear-demo-data.cjs"
   },
   "dependencies": {
     "@prisma/client": "^5.20.0",
