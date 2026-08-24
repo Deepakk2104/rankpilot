@@ -3,11 +3,18 @@ import api from "./api";
 
 const AuthContext = createContext(null);
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
+function readStoredUser() {
+  try {
     const stored = localStorage.getItem("rankpilot_user");
     return stored ? JSON.parse(stored) : null;
-  });
+  } catch {
+    localStorage.removeItem("rankpilot_user");
+    return null;
+  }
+}
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(readStoredUser);
 
   useEffect(() => {
     if (user) {
@@ -16,6 +23,20 @@ export function AuthProvider({ children }) {
       localStorage.removeItem("rankpilot_user");
     }
   }, [user]);
+
+  // Revalidate the persisted session once on load: if the token is
+  // expired or invalid, clear it so the user isn't stuck in a broken state.
+  useEffect(() => {
+    if (!localStorage.getItem("rankpilot_token")) return;
+    api
+      .get("/auth/me")
+      .then(({ data }) => setUser(data.user))
+      .catch(() => {
+        localStorage.removeItem("rankpilot_token");
+        localStorage.removeItem("rankpilot_user");
+        setUser(null);
+      });
+  }, []);
 
   async function login(email, password) {
     const { data } = await api.post("/auth/login", { email, password });
