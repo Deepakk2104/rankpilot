@@ -14,7 +14,7 @@ export default function Landing() {
           generates a plain-English report and tracks your keyword rankings
           over time.
         </p>
-        <Link to={user ? "/dashboard" : "/register"} className="cta-large">
+        <Link to={user ? "/dashboard" : "/login"} className="cta-large">
           {user ? "Go to dashboard" : "Get started free"}
         </Link>
       </div>
