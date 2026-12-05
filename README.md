@@ -53,5 +53,5 @@ App runs on `http://localhost:5173`.
 
 ## Deployment
 
-- **Backend → Railway** — create a Postgres plugin, set `DATABASE_URL`, `JWT_SECRET`, and `CLIENT_ORIGIN` (your Vercel URL) as environment variables, deploy the `backend` folder, then run `npx prisma migrate deploy` once via Railway's shell.
-- **Frontend → Vercel** — deploy the `frontend` folder and set `VITE_API_URL` to your Railway API URL + `/api`.
+- **Backend → Render** — create a Web Service from this repo with **Root Directory** `backend`, **Build Command** `npm install --include=dev && npx prisma generate`, and **Start Command** `npx prisma migrate deploy && node src/index.js` (migrations run on every boot, so they have private-network access to the database). Set `DATABASE_URL` (Render Postgres *internal* URL), `JWT_SECRET`, `CLIENT_ORIGIN` (your Vercel URL) and `NODE_VERSION=20`.
+- **Frontend → Vercel** — deploy the `frontend` folder and set `VITE_API_URL` to your Render API URL + `/api`. `frontend/vercel.json` rewrites all paths to `index.html` so client-side routes (and a page refresh) work.
