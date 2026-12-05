@@ -38,6 +38,7 @@ cp .env.example .env
 #   DEMO_PASSWORD="test1234"
 npm install
 npx prisma migrate dev --name init
+npm run seed   # creates test@user.com / test1234 plus sample reports and keywords
 npm run dev
 ```
 API runs on `http://localhost:5000`.
