@@ -17,19 +17,24 @@ export default function Navbar() {
       <Link to="/" className="brand">
         RankPilot
       </Link>
-      <button
-        type="button"
-        className={`nav-toggle ${menuOpen ? "open" : ""}`}
-        aria-label="Toggle navigation menu"
-        aria-expanded={menuOpen}
-        aria-controls="primary-navigation"
-        onClick={() => setMenuOpen((open) => !open)}
+      {user && (
+        <button
+          type="button"
+          className={`nav-toggle ${menuOpen ? "open" : ""}`}
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      )}
+      <div
+        id="primary-navigation"
+        className={`nav-links ${user ? "nav-links-auth" : "nav-links-guest"} ${menuOpen ? "open" : ""}`}
       >
-        <span />
-        <span />
-        <span />
-      </button>
-      <div id="primary-navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
         {user ? (
           <>
             <Link to="/dashboard">Dashboard</Link>
