@@ -52,4 +52,20 @@ router.get("/reports/:id", async (req, res) => {
   res.json(report);
 });
 
+// DELETE /api/analyze/reports/:id - remove a saved report
+router.delete("/reports/:id", async (req, res) => {
+  try {
+    const report = await prisma.report.findFirst({
+      where: { id: req.params.id, userId: req.userId },
+    });
+    if (!report) return res.status(404).json({ error: "Report not found" });
+
+    await prisma.report.delete({ where: { id: report.id } });
+    res.status(204).end();
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Failed to delete report" });
+  }
+});
+
 export default router;
