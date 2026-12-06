@@ -57,7 +57,7 @@ export default function Keywords() {
         <h2>Track a keyword</h2>
         <form onSubmit={handleAdd} className="keyword-form">
           <input placeholder="keyword, e.g. best crm software" value={term} onChange={(e) => setTerm(e.target.value)} required />
-          <input placeholder="your domain, e.g. example.com" value={domain} onChange={(e) => setDomain(e.target.value)} required />
+          <input placeholder="your domain, e.g. vercel.com" value={domain} onChange={(e) => setDomain(e.target.value)} required />
           <button type="submit">Track</button>
         </form>
         {error && <p className="error">{error}</p>}

@@ -43,7 +43,7 @@ export default function Dashboard() {
         <form onSubmit={handleAnalyze} className="analyze-form">
           <input
             type="text"
-            placeholder="example.com"
+            placeholder="yourdomain.com"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             required
