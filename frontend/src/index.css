@@ -637,10 +637,6 @@ button {
     gap: 0.5rem;
   }
 
-  .brand {
-    font-size: 0.95rem;
-  }
-
   .nav-links-guest {
     gap: 0.55rem;
     font-size: 0.82rem;
@@ -652,10 +648,6 @@ button {
 }
 
 @media (max-width: 420px) {
-  .brand {
-    font-size: 1.05rem;
-  }
-
   .cta-large {
     display: block;
     text-align: center;
