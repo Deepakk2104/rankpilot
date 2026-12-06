@@ -1,14 +1,35 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../lib/AuthContext";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   return (
     <nav className="navbar">
-      <Link to="/" className="brand">RankPilot</Link>
-      <div className="nav-links">
+      <Link to="/" className="brand">
+        RankPilot
+      </Link>
+      <button
+        type="button"
+        className={`nav-toggle ${menuOpen ? "open" : ""}`}
+        aria-label="Toggle navigation menu"
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+      <div id="primary-navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
         {user ? (
           <>
             <Link to="/dashboard">Dashboard</Link>
@@ -26,7 +47,9 @@ export default function Navbar() {
         ) : (
           <>
             <Link to="/login">Log in</Link>
-            <Link to="/register" className="cta">Sign up</Link>
+            <Link to="/register" className="cta">
+              Sign up
+            </Link>
           </>
         )}
       </div>

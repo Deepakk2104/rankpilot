@@ -60,26 +60,28 @@ export default function Dashboard() {
         {reports.length === 0 ? (
           <p className="empty-state">No reports yet — run your first scan above.</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>URL</th>
-                <th>Score</th>
-                <th>Date</th>
-              </tr>
-            </thead>
-            <tbody>
-              {reports.map((r) => (
-                <tr key={r.id} onClick={() => navigate(`/reports/${r.id}`)}>
-                  <td>{r.url}</td>
-                  <td>
-                    <span className={`score-pill score-${scoreTier(r.score)}`}>{r.score}</span>
-                  </td>
-                  <td>{new Date(r.createdAt).toLocaleDateString()}</td>
+          <div className="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>URL</th>
+                  <th>Score</th>
+                  <th>Date</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {reports.map((r) => (
+                  <tr key={r.id} onClick={() => navigate(`/reports/${r.id}`)}>
+                    <td className="cell-url">{r.url}</td>
+                    <td>
+                      <span className={`score-pill score-${scoreTier(r.score)}`}>{r.score}</span>
+                    </td>
+                    <td className="cell-nowrap">{new Date(r.createdAt).toLocaleDateString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

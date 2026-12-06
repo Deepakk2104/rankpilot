@@ -28,6 +28,14 @@ body {
   color: var(--text);
   font-family: "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
 }
 
 h1,
@@ -50,6 +58,7 @@ button {
 
 .app-main {
   max-width: 1080px;
+  width: 100%;
   margin: 0 auto;
   padding: 2rem 1.5rem 4rem;
 }
@@ -94,6 +103,38 @@ button {
   color: var(--text);
 }
 
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 40px;
+  height: 40px;
+  padding: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle.open span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+.nav-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.open span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
 .cta {
   background: var(--accent);
   color: #06101f !important;
@@ -125,8 +166,9 @@ button {
 }
 
 .hero h1 {
-  font-size: 2.6rem;
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
   line-height: 1.1;
+  overflow-wrap: break-word;
 }
 
 .hero p {
@@ -257,6 +299,7 @@ button {
 .analyze-form input,
 .keyword-form input {
   flex: 1;
+  min-width: 0;
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -271,17 +314,44 @@ button {
   color: #06101f;
   border: none;
   font-weight: 600;
-  padding: 0 1.3rem;
+  padding: 0.7rem 1.3rem;
   border-radius: 6px;
+  white-space: nowrap;
 }
 .analyze-form button:disabled {
   opacity: 0.6;
+}
+
+.reports-list h2 {
+  margin-bottom: 0.75rem;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .reports-list table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 0.75rem;
+}
+
+.reports-list .cell-url {
+  overflow-wrap: anywhere;
+}
+
+.reports-list .cell-wrap {
+  overflow-wrap: anywhere;
+}
+
+.reports-list .cell-nowrap {
+  white-space: nowrap;
+}
+
+.reports-list .cell-actions {
+  white-space: nowrap;
 }
 
 .reports-list th {
@@ -345,11 +415,16 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
+}
+
+.report-header h2 {
+  overflow-wrap: anywhere;
 }
 
 .report-date {
@@ -359,6 +434,7 @@ button {
 }
 
 .score-circle {
+  flex-shrink: 0;
   width: 72px;
   height: 72px;
   border-radius: 50%;
@@ -400,6 +476,7 @@ button {
   font-size: 0.92rem;
   line-height: 1.6;
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .checks-list h3 {
@@ -425,6 +502,7 @@ button {
   color: var(--muted);
   font-size: 0.85rem;
   margin: 0.15rem 0 0;
+  overflow-wrap: anywhere;
 }
 
 .check-icon {
@@ -457,5 +535,104 @@ button {
   .analyze-form,
   .keyword-form {
     flex-direction: column;
+  }
+  .app-main {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .landing .hero {
+    padding: 2.5rem 0 2rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .report-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+  .keywords-table {
+    min-width: 620px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    padding: 0.85rem 1rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    background: rgba(11, 18, 32, 0.98);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links > a,
+  .nav-links > .link-button {
+    padding: 0.75rem 0.25rem;
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .nav-links > .link-button.danger {
+    margin-left: 0;
+  }
+
+  .nav-links .cta {
+    margin-top: 0.5rem;
+    align-self: flex-start;
+  }
+
+  .analyze-card {
+    padding: 1.25rem;
+  }
+
+  .auth-card {
+    padding: 1.5rem;
+  }
+
+  .report-header {
+    gap: 1.25rem;
+  }
+
+  .check-row {
+    padding: 0.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    font-size: 1.05rem;
+  }
+
+  .cta-large {
+    display: block;
+    text-align: center;
+  }
+
+  .auth-card {
+    padding: 1.25rem;
+  }
+
+  .score-circle {
+    width: 60px;
+    height: 60px;
+    font-size: 1.2rem;
   }
 }

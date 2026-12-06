@@ -68,41 +68,43 @@ export default function Keywords() {
         {keywords.length === 0 ? (
           <p className="empty-state">No keywords tracked yet.</p>
         ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>Keyword</th>
-                <th>Domain</th>
-                <th>Latest position</th>
-                <th>History</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {keywords.map((k) => (
-                <tr key={k.id}>
-                  <td>{k.term}</td>
-                  <td>{k.domain}</td>
-                  <td>{k.checks[0]?.position ?? "—"}</td>
-                  <td>
-                    {k.checks
-                      .slice()
-                      .reverse()
-                      .map((c) => c.position ?? "—")
-                      .join(" → ") || "No checks yet"}
-                  </td>
-                  <td>
-                    <button onClick={() => handleCheck(k.id)} disabled={checkingId === k.id}>
-                      {checkingId === k.id ? "Checking..." : "Check now"}
-                    </button>
-                    <button className="link-button danger" onClick={() => handleDelete(k.id)}>
-                      Remove
-                    </button>
-                  </td>
+          <div className="table-scroll">
+            <table className="keywords-table">
+              <thead>
+                <tr>
+                  <th>Keyword</th>
+                  <th>Domain</th>
+                  <th>Latest position</th>
+                  <th>History</th>
+                  <th></th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {keywords.map((k) => (
+                  <tr key={k.id}>
+                    <td className="cell-wrap">{k.term}</td>
+                    <td className="cell-wrap">{k.domain}</td>
+                    <td className="cell-nowrap">{k.checks[0]?.position ?? "—"}</td>
+                    <td className="cell-nowrap">
+                      {k.checks
+                        .slice()
+                        .reverse()
+                        .map((c) => c.position ?? "—")
+                        .join(" → ") || "No checks yet"}
+                    </td>
+                    <td className="cell-actions">
+                      <button onClick={() => handleCheck(k.id)} disabled={checkingId === k.id}>
+                        {checkingId === k.id ? "Checking..." : "Check now"}
+                      </button>
+                      <button className="link-button danger" onClick={() => handleDelete(k.id)}>
+                        Remove
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>
